@@ -349,7 +349,7 @@ class TestFallbackPolicyAndOrchestration(unittest.TestCase):
             self.assertEqual(out["promos"], [{"id": "keep-promo"}])
             self.assertEqual(out["extraField"], 42)
 
-        # Test 0 stations live -> valid empty list published cleanly (30)
+        # Test 0 stations live -> abort publication and preserve existing configs (never wipe to [])
         with tempfile.TemporaryDirectory() as tmp:
             cfg_paths = self._write_configs(tmp, initial_cfg)
             reg_path = os.path.join(tmp, "radio-status.json")
@@ -361,9 +361,9 @@ class TestFallbackPolicyAndOrchestration(unittest.TestCase):
                 find_fn=lambda *a, **kw: (False, None, None, "Offline"),
                 verify_fn=lambda vid, **kw: radio_verifier.VerificationResult("OFFLINE", "Ended", category="ended_or_vod", video_id=vid),
             )
-            self.assertEqual(rc, 0)
+            self.assertEqual(rc, 1)
             with open(cfg_paths[0], "r", encoding="utf-8") as f:
-                self.assertEqual(json.load(f)["radioStations"], [])
+                self.assertEqual(json.load(f)["radioStations"], initial_cfg)
 
         # Test 10: Pre-publish recheck bypasses cache and rejects newly-offline candidate
         with tempfile.TemporaryDirectory() as tmp:

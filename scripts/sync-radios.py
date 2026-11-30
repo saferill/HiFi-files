@@ -432,10 +432,14 @@ def run_sync(
             flush=True,
         )
 
-    if provider_degraded and len(active_stations) == 0:
+    if len(active_stations) == 0 and enabled_total > 0:
+        degraded_msg = (
+            "Widespread provider degradation detected (bot_check/network_error) with 0 active stations."
+            if provider_degraded
+            else f"0 of {enabled_total} enabled stations resolved (likely runner IP block or outage)."
+        )
         print(
-            "[ERROR] Widespread provider degradation detected (bot_check/network_error) with 0 active stations. "
-            "Aborting publication so existing remote configs are preserved untouched.",
+            f"[ERROR] {degraded_msg} Aborting publication so existing remote configs are preserved untouched.",
             flush=True,
         )
         if not dry_run:
