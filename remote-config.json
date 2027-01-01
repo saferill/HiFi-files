@@ -98,20 +98,24 @@
   ],
   "promos": [
     {
-      "id": "fdroid-notice-20261113-12",
+      "id": "fdroid-live-20270102",
       "image": {},
       "title": {
-        "id": "HiFi Menuju F-Droid! 🚀",
-        "in": "HiFi Menuju F-Droid! 🚀",
-        "en": "HiFi is Heading to F-Droid! 🚀"
+        "id": "HiFi Resmi di F-Droid! 🎉",
+        "in": "HiFi Resmi di F-Droid! 🎉",
+        "en": "HiFi is Now on F-Droid! 🎉"
       },
       "text": {
-        "id": "Kabar baik! Aplikasi HiFi saat ini sedang dalam proses pengajuan pendaftaran resmi di F-Droid agar kamu bisa mengunduh dan memperbarui aplikasi secara lebih aman, transparan, dan terverifikasi open-source. Terima kasih atas dukungan kamu!",
-        "in": "Kabar baik! Aplikasi HiFi saat ini sedang dalam proses pengajuan pendaftaran resmi di F-Droid agar kamu bisa mengunduh dan memperbarui aplikasi secara lebih aman, transparan, dan terverifikasi open-source. Terima kasih atas dukungan kamu!",
-        "en": "Good news! HiFi is currently undergoing the official submission process for F-Droid so you can install and update the app more safely and transparently as verified open-source software. Thank you for your support!"
+        "id": "HiFi kini resmi tersedia di katalog F-Droid dengan reproducible build! Kamu bisa instal dan update HiFi secara otomatis, aman, dan terverifikasi open-source lewat F-Droid.",
+        "in": "HiFi kini resmi tersedia di katalog F-Droid dengan reproducible build! Kamu bisa instal dan update HiFi secara otomatis, aman, dan terverifikasi open-source lewat F-Droid.",
+        "en": "HiFi is now officially available on F-Droid with verified reproducible builds! Install and keep HiFi up to date seamlessly through the F-Droid catalog."
       },
-      "button": {},
-      "link": "https://github.com/saferill/HiFi"
+      "button": {
+        "id": "Buka F-Droid",
+        "in": "Buka F-Droid",
+        "en": "Open F-Droid"
+      },
+      "link": "https://f-droid.org/packages/com.hifi.music/"
     }
   ]
 }
